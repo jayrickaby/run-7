@@ -19,6 +19,8 @@ add_executable(run-7
     src/application/AppInfo.h
     src/application/History.cc
     src/application/History.h
+    src/core/UserInfo.cc
+    src/core/UserInfo.h
 )
 
 qt_add_qml_module(run-7

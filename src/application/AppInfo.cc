@@ -9,7 +9,11 @@ QString AppInfo::getIcon() {
 }
 
 QString AppInfo::getMessage() {
-    return m_defaultMessage;
+    QString msg {m_defaultMessage};
+    for (auto arg : m_defaultMessageArgs) {
+        msg = msg.arg(arg);
+    }
+    return msg;
 }
 
 QString AppInfo::getTitle() {

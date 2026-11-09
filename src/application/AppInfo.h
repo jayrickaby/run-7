@@ -3,6 +3,8 @@
 
 #include <qqml.h>
 
+#include "core/UserInfo.h"
+
 class AppInfo : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString icon READ getIcon CONSTANT)
@@ -21,6 +23,7 @@ public:
 private:
     const QString m_defaultIcon {"qrc:/jayrickaby/run_7/assets/icons/icon.png"};
     const QString m_defaultMessage {"Type the name of a program, folder, document or Internet Resource, and %1 will open it for you."};
+    const QStringList m_defaultMessageArgs {UserInfo::getKernelType()};
     const QString m_defaultTitle {"Run–7"};
 };
 

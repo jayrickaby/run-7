@@ -16,6 +16,7 @@ public:
     explicit History(QObject* parent = nullptr);
 
     int getMaxSize();
+
     QQueue<QString> getItems();
 
 public slots:
