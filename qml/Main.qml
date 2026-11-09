@@ -77,7 +77,7 @@ ApplicationWindow {
                         Layout.preferredHeight: 41
                         Layout.alignment: Qt.AlignTop
 
-                        text: `Type the name of a program, folder, document, or Internet resource, and ${System.os_name} will open it for you.`
+                        text: AppInfo.message
 
                         color: palette.windowText
 
