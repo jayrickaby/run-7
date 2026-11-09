@@ -166,7 +166,7 @@ ApplicationWindow {
         currentFolder: dirHome
 
         onAccepted: {
-            let resolved = System.process_file_path(currentFile);
+            let resolved = Run.cleanPath(currentFile);
             comboBox.contentItem.text = "\"" + resolved + "\"";
         }
     }
@@ -188,7 +188,7 @@ ApplicationWindow {
         text: qsTr("OK")
         shortcut: "Return"
         onTriggered: {
-            let newUrl = comboBox.editText.trim();
+            let newUrl = Run.cleanPath(comboBox.editText.trim());
 
             if (!Run.isRunnable(newUrl)) {
                 // TODO: Make this properly work. Should hide when cantFindDialog appears.
@@ -198,7 +198,7 @@ ApplicationWindow {
             }
             History.enqueue(newUrl);
 
-            console.log(Array.from(History.items));
+            // TODO: Run the thing
 
             root.close();
             return;

@@ -12,5 +12,24 @@ bool Run::isRunnable(const QString& path) {
     return QFileInfo::exists(path);
 }
 
+QString Run::cleanPath(const QString& path) {
+    QString unquotedPath {path};
+    // Remove extraneous quotes
+    unquotedPath = unquotedPath.remove("\"");
+    unquotedPath = unquotedPath.remove("\'");
+    
+    if (unquotedPath.startsWith("file://")) {
+        QUrl url(unquotedPath);
+        unquotedPath = url.toLocalFile();
+    }
+    QFileInfo file(unquotedPath);
+
+    if (!file.exists()) {
+        return {};
+    }
+
+    return file.absoluteFilePath();
+}
+
 void Run::run(const QString& path) 
 {}

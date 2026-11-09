@@ -14,6 +14,8 @@ public:
 
 public slots:
     bool isRunnable(const QString& path);
+
+    QString cleanPath(const QString& path);
     void run(const QString& path);
 };
 
