@@ -19,6 +19,8 @@ add_executable(run-7
     src/application/AppInfo.h
     src/application/History.cc
     src/application/History.h
+    src/application/Run.cc
+    src/application/Run.h
     src/core/UserInfo.cc
     src/core/UserInfo.h
 )
@@ -35,6 +37,7 @@ qt_add_qml_module(run-7
 target_include_directories(run-7 PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
         ${CMAKE_CURRENT_SOURCE_DIR}/src/application
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/core
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

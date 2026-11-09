@@ -188,34 +188,21 @@ ApplicationWindow {
         text: qsTr("OK")
         shortcut: "Return"
         onTriggered: {
-            let success = System.open_url(comboBox.editText)
-            // TODO: Make this properly work. Should hide when cantFindDialog appears.
-            // root.visible = false
+            let newUrl = comboBox.editText.trim();
 
-            if (success) {
-                let newUrl = comboBox.editText.trim();
-
-                let currentQueue = Array.from(Settings.url_history);
-
-                let existingIndex = currentQueue.indexOf(newUrl);
-
-                if (existingIndex !== -1) {
-                    currentQueue.splice(existingIndex, 1);
-                }
-
-                currentQueue.unshift(newUrl);
-
-                if (Settings.limit_history_size > -1 && currentQueue.length > Settings.limit_history_size) {
-                    currentQueue.pop();
-                }
-
-                Settings.set_url_history(currentQueue);
-
-                root.close();
+            if (!Run.isRunnable(newUrl)) {
+                // TODO: Make this properly work. Should hide when cantFindDialog appears.
+                // root.visible = false
+                cantFindDialog.open();
                 return;
             }
+            History.enqueue(newUrl);
 
-            cantFindDialog.open();
+            console.log(Array.from(History.items));
+
+            root.close();
+            return;
+
         }
     }
 
