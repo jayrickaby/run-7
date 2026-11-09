@@ -8,7 +8,7 @@
 class History : public QObject {
     Q_OBJECT
     Q_PROPERTY(int maxSize READ getMaxSize CONSTANT)
-    Q_PROPERTY(QQueue<QString> items READ getItems)
+    Q_PROPERTY(QQueue<QString> items READ getItems CONSTANT)
     QML_SINGLETON
     QML_ELEMENT
 
