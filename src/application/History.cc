@@ -11,22 +11,18 @@ int History::getMaxSize() {
     return m_defaultMaxSize;
 }
 
-QQueue<QString> History::getItems() {
+QStringList History::getItems() {
     return m_items;
 }
 
-QString History::dequeue() {
-    if (m_items.isEmpty()) {
-        return {};
-    }
-
-    return m_items.dequeue();
-}
-
 void History::enqueue(const QString& path) {
-    if (m_items.size() == getMaxSize()) {
+    if (getMaxSize() == 0) {
         return;
     }
 
-    m_items.enqueue(path);
+    if (m_items.size() == getMaxSize()) {
+        m_items.removeLast();
+    }
+
+    m_items.prepend(path);
 }

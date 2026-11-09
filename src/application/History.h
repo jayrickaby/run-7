@@ -8,7 +8,7 @@
 class History : public QObject {
     Q_OBJECT
     Q_PROPERTY(int maxSize READ getMaxSize CONSTANT)
-    Q_PROPERTY(QQueue<QString> items READ getItems CONSTANT)
+    Q_PROPERTY(QStringList items READ getItems CONSTANT)
     QML_SINGLETON
     QML_ELEMENT
 
@@ -17,17 +17,15 @@ public:
 
     int getMaxSize();
 
-    QQueue<QString> getItems();
+    QStringList getItems();
 
 public slots:
-    QString dequeue();
-
     void enqueue(const QString& path);
 
 private:
     const int m_defaultMaxSize {5};
 
-    QQueue<QString> m_items {{
+    QStringList m_items {{
         "hi",
         "my name is",
         "carmen winstead"
