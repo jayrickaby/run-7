@@ -5,6 +5,7 @@ project(run-7 VERSION 0.8.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 
 find_package(Qt6 REQUIRED COMPONENTS
+        DBus
         Qml
         Quick
         QuickControls2
@@ -52,6 +53,7 @@ set_target_properties(run-7 PROPERTIES
 )
 
 target_link_libraries(run-7
+        PRIVATE Qt6::DBus
         PRIVATE Qt6::Qml
         PRIVATE Qt6::Quick
         PRIVATE Qt6::QuickControls2
