@@ -2,6 +2,7 @@
 #define RUN7_APPLICATION_RUN_H_
 
 #include <qqml.h>
+#include <QDesktopServices>
 #include <QFileInfo>
 
 class Run : public QObject {

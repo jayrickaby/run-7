@@ -198,9 +198,8 @@ ApplicationWindow {
             }
             History.enqueue(newUrl);
 
-            // TODO: Run the thing
-
-            root.close();
+            Run.run(newUrl);
+            // root.close();
             return;
 
         }

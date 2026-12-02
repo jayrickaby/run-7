@@ -17,6 +17,10 @@ QString Run::cleanPath(const QString& path) {
     // Remove extraneous quotes
     unquotedPath = unquotedPath.remove("\"");
     unquotedPath = unquotedPath.remove("\'");
+
+    if (unquotedPath.startsWith("http://") || unquotedPath.startsWith("https://")) {
+        return unquotedPath;
+    }
     
     if (unquotedPath.startsWith("file://")) {
         QUrl url(unquotedPath);
@@ -31,5 +35,18 @@ QString Run::cleanPath(const QString& path) {
     return file.absoluteFilePath();
 }
 
-void Run::run(const QString& path) 
-{}
+void Run::run(const QString& path) {
+    QString cleanedPath {cleanPath(path)};
+    QUrl url;
+
+    if (!cleanedPath.startsWith("http://") && !cleanedPath.startsWith("https://")) {
+        url = QUrl::fromLocalFile(cleanedPath);
+    }
+    else {
+        url.setUrl(cleanedPath);
+    }
+
+    // TODO: Catch bool
+    qDebug() << url;
+    qDebug() << QDesktopServices::openUrl(url);
+}
