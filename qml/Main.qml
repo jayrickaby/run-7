@@ -80,12 +80,6 @@ ApplicationWindow {
                         text: AppInfo.message
 
                         color: palette.windowText
-
-                        font.letterSpacing: 0.10
-                        font.pointSize: 9
-
-                        lineHeight: 0.95
-                        renderType: Text.NativeRendering
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -103,8 +97,6 @@ ApplicationWindow {
                         text: "Open:"
 
                         color: palette.windowText
-                        font.pointSize: 9
-                        renderType: Text.NativeRendering
                     }
                     ComboBox {
                         id: comboBox
